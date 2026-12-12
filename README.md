@@ -41,7 +41,7 @@ for type-metadata and subtype-policy constraints.
 
 ## Building
 
-From the repository root, use Maven 3.9.x and JDK 25+ to run `mvn verify`;
+From the repository root, use Maven 3.10.3 and JDK 25+ to run `mvn verify`;
 use `mvn install` to make artifacts available to other local projects.
 See [development](docs/development.md) for focused builds, sources/Javadoc checks
 and the opt-in Chrome startup test.
