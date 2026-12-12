@@ -1,6 +1,6 @@
 # Development
 
-Use Maven 3.9.x and JDK 25+ from the repository root. Confirm the active JDK with
+Use Maven 3.10.3 and JDK 25+ from the repository root. Confirm the active JDK with
 `mvn -version`; in IDEA, set **Maven → Runner → JRE** accordingly.
 
 ## Local verification
