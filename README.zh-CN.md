@@ -27,7 +27,7 @@ MyBatis 处理器通过 JDBC `setString` / `getString` 读写数据；数据库�
 
 ## 构建
 
-使用 Maven 3.9.x 和 JDK 25 或更高版本，在仓库根目录运行 `mvn verify`；运行 `mvn install` 可让其他本地工程使用构建后的 Kit 制品。指定模块的构建、源码包与 Javadoc 检查，以及按需启用的 Chrome 启动测试，见[开发说明](docs/development.md)。
+使用 Maven 3.10.3 和 JDK 25 或更高版本，在仓库根目录运行 `mvn verify`；运行 `mvn install` 可让其他本地工程使用构建后的 Kit 制品。指定模块的构建、源码包与 Javadoc 检查，以及按需启用的 Chrome 启动测试，见[开发说明](docs/development.md)。
 
 CI 和发布流程使用 [allurx-build](https://github.com/allurx/allurx-build)。依赖更新采用共享的 [Renovate 策略](https://github.com/allurx/allurx-build/blob/main/docs/dependency-updates.md)，目标分支为 `dev`。
 
