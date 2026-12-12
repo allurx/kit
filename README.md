@@ -16,6 +16,19 @@ Java 25+ utilities with explicit JPMS modules.
 Use the Maven Central links above to find the latest release and copy your chosen
 version's dependency declaration.
 
+### Upgrading from Kit 3.x
+
+Kit 4.0.0 brings in [MyBatis 3.6.0](https://github.com/mybatis/mybatis-3/releases/tag/mybatis-3.6.0)
+through `kit-mybatis`. If your application or a library calls
+`TypeHandlerRegistry.getTypeHandler(Class)`, rebuild it against MyBatis 3.6.0.
+The parameter is now `java.lang.reflect.Type`, so old bytecode can throw
+`NoSuchMethodError`. A class literal is still valid, but the result is now
+`TypeHandler<?>`. If you assigned it to `TypeHandler<T>`, use `var` or
+`TypeHandler<?>` for inspection. If you register a Kit handler and need to
+write typed values directly, keep the original `SimpleJsonTypeHandler<T>` or
+`GenericJsonTypeHandler<T>` instance when calling `registerTo`. Keep compile-time
+and runtime MyBatis versions aligned.
+
 ## Usage notes
 
 - **JSON:** Shared operators use backend defaults. Use `Class<T>` or `TypeToken<T>` for typed results;

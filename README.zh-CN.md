@@ -15,6 +15,12 @@
 
 通过上表中的 Maven Central 链接查看最新发行版，并复制所选版本的依赖声明。
 
+### 从 Kit 3.x 升级
+
+Kit 4.0.0 的 `kit-mybatis` 模块引入了 [MyBatis 3.6.0](https://github.com/mybatis/mybatis-3/releases/tag/mybatis-3.6.0)。如果应用或依赖库调用了 `TypeHandlerRegistry.getTypeHandler(Class)`，请用 MyBatis 3.6.0 重新编译相应模块，并保持编译和运行时版本一致。该方法的参数类型已改为 `java.lang.reflect.Type`，旧字节码可能抛出 `NoSuchMethodError`。
+
+源码仍可传入类字面量，但返回类型已改为 `TypeHandler<?>`。原来用 `TypeHandler<T>` 接收结果的代码，如果只需检查处理器，可以改用 `var` 或 `TypeHandler<?>`。如果需要直接调用 Kit 处理器写入指定类型的值，请在调用 `registerTo` 时保留原来的 `SimpleJsonTypeHandler<T>` 或 `GenericJsonTypeHandler<T>` 实例。
+
 ## 使用说明
 
 - **JSON**：共享操作器采用所用 JSON 库的默认配置。需要明确的结果类型时，使用 `Class<T>` 或 `TypeToken<T>`；基于 `Type` 的反序列化和转换返回 `Object`。可通过 `with(mapper -> mapper.rebuild()...build())` 或 `with(gson -> gson.newBuilder()...create())` 自定义配置，并使用返回的新操作器。命名模块需按实际使用的 JSON 库，向 `tools.jackson.databind` 或 `com.google.gson` 开放模型包。见 [JsonOperator](kit-json/src/main/java/io/allurx/kit/json/JsonOperator.java)。
